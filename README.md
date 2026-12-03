@@ -1,80 +1,25 @@
-# NTune Training Website
+# Ntune Training
 
-Static website for NTune Training (Dallas, TX) — Coach Zach Lewis.
-Plain HTML, CSS, and JavaScript. No build step, no dependencies.
+I built this website for Zach Lewis, a basketball trainer in Dallas, Texas. It helps players choose a program based on what they want to improve and gives parents a walkthrough of their athlete’s first session.
 
-## Project structure
+**[Visit Ntune Training](https://jakobe6625.github.io/ntune-training/)**
 
-```
-index.html          All page content (sections, text, links)
-css/styles.css      All styling (brand colors are CSS variables at the top)
-js/main.js          Scroll animations, FAQ accordion, video category filter
-images/
-  ntune-logo.png    Nav logo (transparent background)
-  favicon.png       Browser tab icon
-  photos/           Put coach, athlete, and training photos here
-.nojekyll           Tells GitHub Pages to serve files as-is
-```
+## Explore the site
 
-## Publish with GitHub Pages (auto-updates on every commit)
+- [Training programs](https://jakobe6625.github.io/ntune-training/#programs) cover options from one-on-one coaching to focused work on shooting mechanics, ball handling, and footwork.
+- [Your first session](https://jakobe6625.github.io/ntune-training/#experience) walks families through the evaluation, on-court feedback, and progress tracking.
+- [Training technology](https://jakobe6625.github.io/ntune-training/#technology) explains how Coach Lewis uses shot tracking, wearable sensors, and biofeedback in his sessions.
 
-1. Create a new GitHub repo and upload all of these files (keep the folder structure).
-2. Repo **Settings → Pages**.
-3. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch **main**, Folder **/ (root)**, then Save.
-4. After a minute the site is live at `https://<username>.github.io/<repo-name>/`.
-5. From then on, every change committed to `main` updates the live site automatically.
+## How I built it
 
-Custom domain: Settings → Pages → Custom domain, then point the domain's DNS to GitHub Pages.
+The site runs on GitHub Pages using HTML, CSS, and vanilla JavaScript. A static, single-page layout keeps program updates simple and lets families move directly between programs, session details, and FAQs.
 
-## Brand
+| File | What it does |
+| --- | --- |
+| [index.html](index.html) | Organizes the coach profile, programs, and parent resources into individually linkable sections. |
+| [css/styles.css](css/styles.css) | Defines the crimson and gold color palette and adapts the card grids for phone and desktop screens. |
+| [js/main.js](js/main.js) | Filters training video cards by category, expands FAQ answers, and highlights the current section in the navigation. |
 
-Colors live at the top of `css/styles.css`:
+To preview locally, clone the repository and open `index.html` in a browser.
 
-| Variable | Hex |
-|---|---|
-| `--crimson` | `#C0182A` |
-| `--gold` | `#E8A800` |
-| `--black` | `#0a0a0a` |
-
-Fonts: Barlow Condensed (headings), Inter (body), Roboto Mono (labels) via Google Fonts.
-
-## Placeholders to replace
-
-Search `index.html` for these:
-
-| What | Where to look |
-|---|---|
-| Booking link | `calendly.com` and `calendar.google.com` in the `#booking` section |
-| Instagram / TikTok / Facebook links | `instagram.com`, `tiktok.com`, `facebook.com` in the `#social` section |
-| Coach photo | "Photo of Coach Lewis" in the `#about` section |
-| Athlete names, stats, quotes | `#success`, `#transformations`, `#spotlight`, `#testimonials` |
-| Videos | `#videos` section (the `video-card` blocks) |
-| Prices | Not shown on the site yet |
-
-Only use real athlete names, photos, and stats with permission (parents' permission for minors).
-
-## Adding photos
-
-1. Put the original files in `images/photos/`.
-2. Resize for web first: about 1600px wide for large images, saved as JPG (quality ~80) or WebP. Originals straight from a camera or SD card are fine to start from, but they are too big to upload as-is.
-3. Reference them in `index.html`, for example:
-   `<img src="images/photos/coach-zach.jpg" alt="Coach Zach Lewis training an athlete" loading="lazy">`
-
-Do not send photos through text or messaging apps. They get compressed and look blurry. Use an SD card, AirDrop, or Google Drive.
-
-## Adding videos
-
-Don't store video files in the repo (GitHub has file size limits and they slow the site down). Upload to YouTube as **Unlisted**, then embed in a `video-card`:
-
-```html
-<iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video title"
-  allowfullscreen loading="lazy"></iframe>
-```
-
-## Optional: Athlete Spotlight
-
-The Athlete Spotlight section is wrapped in `<!-- SPOTLIGHT START -->` and `<!-- SPOTLIGHT END -->` comments. Delete everything between them to remove it.
-
-## Local preview
-
-Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
+The published preview includes sample athlete stories and media placeholders. The booking buttons currently point to the scheduling providers’ homepages.
